@@ -4,9 +4,7 @@
 /bin/
 /dist/
 *.exe
-*.test
 *.out
-coverage.html
 
 # Go workspace / vendoring
 go.work

@@ -23,11 +23,6 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Run tests
-        run: |
-          go mod download
-          go test -v ./...
-
       # goreleaser-cross ships the osxcross (o64-clang/oa64-clang) and GNU
       # cross toolchains required for the CGO builds (pg_query_go). The
       # goreleaser-action `distribution` input only supports

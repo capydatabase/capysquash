@@ -54,12 +54,6 @@ func deduplicatePublicationStatements(sql string) string {
 	return strings.Join(result, "\n")
 }
 
-type publicationAddTable = utils.PublicationAddTableTarget
-
-func parsePublicationAddTable(sql string) (publicationAddTable, bool) {
-	return utils.ParsePublicationAddTable(sql)
-}
-
 // preprocessMigrationSQL preprocesses migration SQL to fix common issues
 // before applying to the database during validation
 func preprocessMigrationSQL(sql string, enablePublicationDedup bool) string {

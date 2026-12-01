@@ -142,9 +142,3 @@ func (r *PublicationDeduplicationRule) Apply(lifecycle *tracking.ObjectLifecycle
 func (r *PublicationDeduplicationRule) Risk() tracking.RiskLevel {
 	return tracking.RiskLevelLow // Deduplication is very safe
 }
-
-type publicationAddTable = utils.PublicationAddTableTarget
-
-func parsePublicationAddTable(sql string) (publicationAddTable, bool) {
-	return utils.ParsePublicationAddTable(sql)
-}

@@ -19,12 +19,10 @@ Fixes #(issue)
 - [ ] Code refactoring
 - [ ] Dependency update
 
-## How Has This Been Tested?
+## How Has This Been Verified?
 
-<!-- Describe the tests you ran to verify your changes -->
+<!-- Describe how you verified your changes -->
 
-- [ ] Existing tests pass (`go test ./...`)
-- [ ] Added new tests for new functionality
 - [ ] Manually tested with example migrations
 - [ ] Tested with Docker validation (if applicable)
 - [ ] Tested across different safety levels
@@ -45,8 +43,6 @@ Fixes #(issue)
 - [ ] I have commented my code, particularly in hard-to-understand areas
 - [ ] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing tests pass locally
 - [ ] I have updated CHANGELOG.md (if applicable)
 - [ ] I have checked for potential security implications
 

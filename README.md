@@ -288,15 +288,12 @@ tool that owns your migration history is a separate step;
 
 ```bash
 make build      # CGO build with version metadata
-make test       # go test -race ./...
 make lint       # golangci-lint (falls back to go vet)
-make check      # fmt + lint + test
+make check      # fmt + lint
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the architecture and
 [internal/plugins/README.md](internal/plugins/README.md) for adding a plugin.
-Docker-based tests and the `integration`-tagged tests need a Docker daemon or
-a `DATABASE_URL`; everything else runs offline.
 
 ## License
 

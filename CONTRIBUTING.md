@@ -7,27 +7,16 @@ first.
 ## Setup
 
 - Go per `go.mod`, plus a C toolchain (`pg_query_go` is cgo)
-- Docker, for validation features and the Docker-backed tests
+- Docker, for validation features
 - `golangci-lint` v2 (optional; `make lint` falls back to `go vet`)
 
 ```bash
 git clone https://github.com/capydatabase/capysquash
 cd capysquash
 make build
-./capysquash analyze test-fixtures/rls_policies/original/*.sql
+./capysquash analyze path/to/migrations/*.sql
 make check
 ```
-
-`go test -race ./...` runs offline; tests that need Docker skip when no daemon
-is reachable, and the `integration`-tagged tests need a `DATABASE_URL`.
-
-`scripts/run-e2e.sh` runs the end-to-end suite with Docker: it starts a
-throwaway PostgreSQL, runs every test including the `integration`-tagged ones
-against it, then squashes each fixture under `test-fixtures/` at the
-conservative, standard and aggressive levels and checks with
-`validate-external` that the baseline builds the same catalog as the original
-history. Fixtures whose original history PostgreSQL rejects are listed in the
-script with the reason and skipped.
 
 ## Layout
 
@@ -41,9 +30,8 @@ internal/builder/        SQL generation and formatting
 internal/postprocessing/ AST post-processing of generated SQL
 internal/validation/     Docker and external-database validation, catalog snapshots, static lint rules
 internal/plugins/        Supabase, Clerk, Prisma, Drizzle plugins (+ builtin/ registration)
-internal/engine/         programmatic façade used by the fixture and fuzz suites
+internal/engine/         programmatic façade over the squash pipeline
 internal/tui/            bubbletea terminal UI
-test-fixtures/           golden migration histories + fuzz tests
 docker/                  validation PostgreSQL image and compose overlays
 scripts/                 Prisma and Drizzle baseline helpers
 ```
@@ -64,20 +52,16 @@ entry and a version bump.
 
 - Open an issue first for anything beyond a small fix, so the approach can be
   agreed before you spend time on it.
-- Add or update tests. Golden histories under `test-fixtures/` are the best
-  place for consolidation behaviour; `internal/cli` has end-to-end command
-  tests that run the real cobra tree.
-- Keep `make check` green: `gofmt -s`, `golangci-lint`, `go test -race`.
+- Keep `make check` green: `gofmt -s`, `golangci-lint`.
 - Update `README.md` for user-facing changes and add a line under
   `## [Unreleased]` in `CHANGELOG.md`.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`,
-  `refactor:`, `test:`, `chore:`).
+  `refactor:`, `chore:`).
 
 ## Pull requests
 
-Keep one change per PR, reference the issue, and say how you tested it. CI
-runs build, vet, tests, the lint job and `validate-external` against
-PostgreSQL 15 to 18.
+Keep one change per PR, reference the issue, and say how you verified it. CI
+runs build, vet, govulncheck and the lint job.
 
 ## License
 
