@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Go 1.27.5 (`go.mod`, `golang:1.27.5-trixie` build image); bubbletea 2.3.0, moby api 1.57.1 / client 0.6.4, OpenTelemetry 1.48.0, x/sys 0.51.0.
+- Go 1.27.5 (`go.mod`, `golang:1.27.5-trixie` build image); bubbletea 2.4.1, moby api 1.57.1 / client 0.6.4, OpenTelemetry 1.48.0, x/sys 0.51.0.
 
 ### Removed
 
